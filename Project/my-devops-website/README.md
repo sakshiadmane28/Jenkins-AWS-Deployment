@@ -38,7 +38,7 @@ git init
 git add .
 git commit -m "First version of my website"
 git branch -M main
-git remote add origin https://github.com/YOUR-USERNAME/my-devops-website.git
+git remote add origin https://github.com/YOUR-USERNAME/Jenkin-AWS-Deploayment.git
 git push -u origin main
 ```
 
