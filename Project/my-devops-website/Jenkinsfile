@@ -1,0 +1,40 @@
+// Jenkins pipeline: takes the website from GitHub and puts it on the Nginx web server.
+// Jenkins and Nginx run on the same EC2 server, so we only need to copy files.
+
+pipeline {
+    agent any
+
+    stages {
+
+        stage('Check Files') {
+            steps {
+                echo 'Checking that the website files exist...'
+                sh 'ls -l website'
+                sh 'test -f website/index.html'
+            }
+        }
+
+        stage('Deploy') {
+            steps {
+                echo 'Copying website to the Nginx folder...'
+                sh 'cp -r website/* /var/www/html/'
+            }
+        }
+
+        stage('Test Website') {
+            steps {
+                echo 'Checking that the website is working...'
+                sh 'curl -f http://localhost'
+            }
+        }
+    }
+
+    post {
+        success {
+            echo 'SUCCESS: Website deployed! Open http://<your-ec2-public-ip> in your browser.'
+        }
+        failure {
+            echo 'FAILED: Read the red error above to see which stage broke.'
+        }
+    }
+}

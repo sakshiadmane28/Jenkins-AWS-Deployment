@@ -1,0 +1,54 @@
+/* Simple styles for the website */
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #f2f4f8;
+  color: #222;
+}
+
+header {
+  background-color: #1f3b73;
+  color: white;
+  text-align: center;
+  padding: 40px 20px;
+}
+
+main {
+  max-width: 700px;
+  margin: 30px auto;
+  padding: 0 20px;
+}
+
+.card {
+  background-color: white;
+  border-radius: 8px;
+  padding: 20px 25px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.card li {
+  margin-bottom: 8px;
+}
+
+.tools span {
+  display: inline-block;
+  background-color: #e3eaf7;
+  color: #1f3b73;
+  padding: 6px 12px;
+  margin: 4px;
+  border-radius: 20px;
+}
+
+.version {
+  text-align: center;
+  font-weight: bold;
+  color: #1f3b73;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #666;
+}
